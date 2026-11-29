@@ -28,9 +28,8 @@ public final class DynamicLoadingPage extends Page {
         }
 
         public String awaitResult() {
-            String text = visible(RESULT).getText();
             wait.until(ExpectedConditions.invisibilityOfElementLocated(LOADING));
-            return text;
+            return visible(RESULT).getText();
         }
     }
 }

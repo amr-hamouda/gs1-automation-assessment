@@ -16,7 +16,7 @@ import static org.testng.Assert.assertEquals;
 public final class BrowserFlowTest {
     private WebDriver driver;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void startBrowser() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--window-size=1440,900");
@@ -32,7 +32,7 @@ public final class BrowserFlowTest {
             options.addArguments("--proxy-server=" + proxy);
         }
         driver = new ChromeDriver(options);
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(40));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(TestData.integer("ui.pageLoadTimeoutSeconds")));
     }
 
     @AfterMethod(alwaysRun = true)

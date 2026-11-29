@@ -8,10 +8,9 @@ import java.time.ZoneOffset;
 import org.testng.annotations.Test;
 import qa.support.TestData;
 
-import static org.hamcrest.Matchers.emptyOrNullString;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.matchesPattern;
 import static org.testng.Assert.assertEquals;
 
 public final class BooksApiTest {
@@ -25,7 +24,7 @@ public final class BooksApiTest {
                 .statusCode(200)
                 .contentType(ContentType.JSON)
                 .body("id", is(id))
-                .body("title", not(emptyOrNullString()))
+                .body("title", matchesPattern("(?sU).*\\S.*"))
                 .body("pageCount", greaterThan(0));
     }
 
@@ -42,6 +41,7 @@ public final class BooksApiTest {
                 .body("pageCount", is(expected.getInt("pageCount")))
                 .body("description", is(expected.getString("description")))
                 .body("excerpt", is(expected.getString("excerpt")))
+                .body("publishDate", matchesPattern("(?sU).*\\S.*"))
                 .extract().path("publishDate");
 
         assertEquals(asUtcInstant(returnedDate), asUtcInstant(expected.getString("publishDate")),

@@ -4,7 +4,7 @@ Five independent TestNG scenarios in one Maven project. The UI tests drive the p
 
 ## Run
 
-Use JDK 17 or later, Maven 3.9+, and Chrome or Chromium. Verify that `mvn -version` points to the expected JDK. On the first run Maven needs access to Maven Central. Selenium Manager can resolve the driver for a normal Chrome installation; if automatic download is blocked, install matching ChromeDriver and pass its path.
+After extracting the ZIP, enter the `gs1-automation` directory (the one containing `pom.xml`). Use JDK 17 or later, Maven 3.9+, and Chrome or Chromium. Verify that `mvn -version` points to the expected JDK. On the first run Maven needs access to Maven Central. Selenium Manager can resolve the driver for a normal Chrome installation; if automatic download is blocked, install matching ChromeDriver and pass its path.
 
 ```sh
 mvn clean test                  # all five tests
@@ -13,7 +13,7 @@ mvn test -Dgroups=api          # REST Assured only
 mvn test -Dgroups=ui -Dui.headless=false
 ```
 
-For a custom installed browser: `mvn clean test -Dui.chromeBinary=/path/to/chrome -Dwebdriver.chrome.driver=/path/to/chromedriver`. Behind an HTTP proxy, set `-Dui.proxy=http://host:port -Dapi.proxyHost=host -Dapi.proxyPort=port`; configure Maven's download proxy separately in Maven settings. Trust your organization's CA through the standard browser/JDK trust stores if required. Surefire XML and text reports are under `target/surefire-reports/`.
+For a custom installed browser: `mvn clean test -Dui.chromeBinary="/path/to/chrome" -Dwebdriver.chrome.driver="/path/to/chromedriver"`. Behind an HTTP proxy, set `-Dui.proxy=http://host:port -Dapi.proxyHost=host -Dapi.proxyPort=port`; configure Maven's download proxy separately in Maven settings. Trust your organization's CA through the standard browser/JDK trust stores if required. Surefire XML and text reports are under `target/surefire-reports/`.
 
 ## Coverage
 
